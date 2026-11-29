@@ -397,7 +397,7 @@ $('btnTheme').onclick=()=>{const h=document.documentElement;h.setAttribute('data
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);});
 window.WXLAB={S,sel:null,refresh,select,pick,paint,setColor:k=>{S.color=k;paint();}};
 let last=performance.now(),fa=0,fn=0,tr=0,ph=0;
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;ph+=dt;const pts=arc.userData.pts;const u=(ph*.12)%1,i=Math.min(pts.length-1,Math.floor(u*pts.length));plane.position.copy(pts[i]);
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;ph+=dt;const pts=arc.userData.pts;const u=(ph*.12)%1,i=Math.min(pts.length-1,Math.floor(u*pts.length));plane.position.copy(pts[i]);
  if(++tr%2===0)drawScope();controls.update();renderer.render(scene,camera);fa+=dt;fn++;if(fa>.4){$('stFps').textContent=Math.round(fn/fa);fa=0;fn=0;}requestAnimationFrame(frame);}
 paint();refresh();info();requestAnimationFrame(frame);
 }
@@ -458,4 +458,4 @@ paint();refresh();info();requestAnimationFrame(frame);
 </script>
 
 <a id="colablink" href="https://colab.research.google.com/drive/183c0_1TcRuIny-u8BsGXv59IcHXIWyBV" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
-</html>
+  </html>
